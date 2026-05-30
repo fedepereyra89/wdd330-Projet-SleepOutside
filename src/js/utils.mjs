@@ -21,3 +21,16 @@ export function setClick(selector, callback) {
   });
   qs(selector).addEventListener("click", callback);
 }
+
+export function renderListWithTemplate(templateFn, parentElement, list, position = "afterbegin", clear = false) {
+  // Si nos piden limpiar el contenedor antes de pintar, lo vaciamos
+  if (clear) {
+    parentElement.innerHTML = "";
+  }
+  
+  
+  const htmlStrings = list.map(templateFn);
+  
+  
+  parentElement.insertAdjacentHTML(position, htmlStrings.join(""));
+}
